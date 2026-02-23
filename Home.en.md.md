@@ -15,9 +15,6 @@ This wiki is the **single source of documentation** for installation, panel usag
 9. [Error Handling](Error-Handling.en.md)
 10. [Documentation Guidelines](Dokumentation.en.md)
 
-## Language switch
-- German: [Home (DE)](Home.md)
-
 ## Documentation policy
 - All project documentation is maintained in `wiki/`.
 - Distributed docs outside the wiki should be avoided.
