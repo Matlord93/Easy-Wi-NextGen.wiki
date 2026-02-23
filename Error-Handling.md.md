@@ -95,10 +95,6 @@ Quelle: `core/src/Module/PanelCustomer/UI/Controller/Api/MailboxApiController.ph
 - Unauthorized Files-API antwortet mit `status=failed`, `error_code=files_unauthorized`, `request_id` aus Header.  
   Quelle: `core/tests/Controller/CustomerInstanceFileApiControllerTest.php`.
 
-## Offene Punkte / TODO (aus Code nicht ableitbar)
-- Kein globales, zentral erzwungenes RFC7807-`problem+json`-Schema gefunden.
-- Keine einheitliche, zentrale Error-Code-Registry-Datei gefunden.
-
 ## Letzte Aktualisierung
 2026-02-23
 
