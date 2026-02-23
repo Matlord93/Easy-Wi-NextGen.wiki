@@ -81,10 +81,6 @@ Source: `wiki/Home.md`, `wiki/Changelog.md`, `wiki/Error-Handling.md`, `wiki/API
   Source: `VERSION`.
 - Fine-grained “feature to tag/release” mapping is not fully derivable from code alone.
 
-## Open points / TODO (not derivable from code)
-- No machine-readable feature-to-release matrix exists in the repository.
-- No centralized release-notes file was found in root/core scope.
-
 ## Last update
 2026-02-23
 
