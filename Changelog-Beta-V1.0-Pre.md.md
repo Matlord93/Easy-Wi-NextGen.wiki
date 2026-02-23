@@ -81,10 +81,6 @@ Quelle: `wiki/Home.md`, `wiki/Changelog.md`, `wiki/Error-Handling.md`, `wiki/API
   Quelle: `VERSION`.
 - Feingranulares Mapping „Feature zu Tag/Release“ ist aus dem Code allein nicht vollständig ableitbar.
 
-## Offene Punkte / TODO (aus Code nicht ableitbar)
-- Keine maschinenlesbare Feature-zu-Release-Matrix im Repository vorhanden.
-- Keine zentralisierte Release-Notes-Datei im Root-/Core-Bereich gefunden.
-
 ## Letzte Aktualisierung
 2026-02-23
 
