@@ -132,11 +132,6 @@ Quelle: `core/src/Module/Core/UI/Controller/SystemHealthController.php`, `script
 - **Update-Job:** JSON-definierter Auftrag im `srv/update/jobs` Verzeichnis.
 - **Legacy API:** `/api/*` ohne `/api/v1/*` mit Deprecation/Sunset-Header.
 
-## Offene Punkte / TODO (aus Code nicht ableitbar)
-- Kein dokumentierter Backup/Restore-Prozess für Datenbank-Dumps außerhalb des Update-Runners.
-- Keine Alerting-Regeln (z. B. Prometheus/Grafana) im Repo gefunden.
-- Keine K8s/Helm/Terraform/Ansible-Artefakte gefunden.
-
 ## Letzte Aktualisierung
 2026-02-23
 
