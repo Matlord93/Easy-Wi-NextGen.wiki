@@ -10,7 +10,7 @@ Diese Seite dokumentiert den tatsächlich implementierten Stand des Panels anhan
 - [Seit wann](#seit-wann)
 
 ## Sprache
-- Englisch: [Changelog (EN)](Changelog.en.md)
+- Englisch: [Changelog (EN)](Changelog-Beta-V1.0-Pre.en.md)
 
 ---
 
