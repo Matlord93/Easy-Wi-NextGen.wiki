@@ -66,10 +66,6 @@ Source: `core/src/Module/Core/EventSubscriber/ApiDeprecationSubscriber.php`, val
 ```
 Source (v1 baseline): `core/src/Module/PanelCustomer/UI/Controller/Api/BackupApiController.php`.
 
-## Open points / TODO (not derivable from code)
-- Add a written breaking-change policy file (for example `docs/api-versioning-policy.md`).
-- Add an OpenAPI source file (for example `openapi.yaml`) and generation/update process.
-
 ## Last update
 2026-02-23
 
