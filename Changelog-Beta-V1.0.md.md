@@ -15,7 +15,7 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
 - [Pflegehinweis](#pflegehinweis)
 
 ## Sprache
-- Englisch: [Changelog (EN)](Changelog-Beta-V1.0-Pre.en.md)
+- Englisch: [Changelog (EN)](Changelog-Beta-V1.0.en.md)
 
 ---
 
