@@ -41,11 +41,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
 - Zentrale Fehlerbehandlung und Validierung für wichtige Systemabläufe.
 - Grundlage für zukünftige stabile Releases geschaffen.
 
-**Quellen:**
-- `core/composer.json`
-- `core/config/packages/monolog.yaml`
-- `core/config/packages/messenger.yaml`
-
 ---
 
 ## 2) Logging & Fehlerdiagnose
@@ -64,10 +59,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
   - `request_id`
 - Verbesserte Diagnose bei Installations-, Update-, Job- und API-Problemen.
 
-**Quellen:**
-- `core/config/packages/monolog.yaml`
-- `core/public/js/gameserver/shared/apiClient.js`
-
 ---
 
 ## 3) Messenger, Jobs & Queue
@@ -79,9 +70,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
 - Grundlage für Installations-, Update-, Backup-, Restore-, DNS-, Mail-, Datenbank- und Instanzaktionen.
 - Fehlerhafte Jobs können über den Failed-Transport nachvollzogen werden.
 - Job- und Queue-Status sind für den Betrieb relevant und im Panel-/Dashboard-Konzept vorgesehen.
-
-**Quelle:**
-- `core/config/packages/messenger.yaml`
 
 ---
 
@@ -97,11 +85,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
   - `APP_ENCRYPTION_ACTIVE_KEY_ID`
 - Verschlüsselungs- und Konfigurationsgrundlage für produktionsnahe Installationen vorbereitet.
 
-**Quellen:**
-- `core/src/Infrastructure/Config/DbConfigProvider.php`
-- `core/config/packages/doctrine.yaml`
-- `core/src/Module/Setup/Application/InstallEnvBootstrap.php`
-
 ---
 
 ## 5) Setup- und Installer-System
@@ -113,10 +96,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
 - Admin- und Site-Daten können im Setup-Prozess angelegt werden.
 - Setup-Bootstrap erzeugt benötigte Secrets und Verschlüsselungswerte.
 - Grundlage für einfache Erstinstallation der Beta-Version.
-
-**Quelle:**
-- `core/src/Module/Setup/UI/Controller/InstallController.php`
-- `core/src/Module/Setup/Application/InstallEnvBootstrap.php`
 
 ---
 
@@ -132,11 +111,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
 - GitHub-Release-basierte Download- und Update-Logik ist für bestimmte Komponenten vorbereitet.
 - TeamSpeak-6-Updatefunktion ist bereits integriert.
 
-**Quellen:**
-- `core/config/packages/monolog.yaml`
-- `core/deploy/post-deploy.sh`
-- `core/deploy/easywi-core-runner`
-
 ---
 
 ## 7) Recovery-System
@@ -147,10 +121,6 @@ Da die vorherige Dev-Version nicht offiziell veröffentlicht wurde, gilt **Beta 
 - Migrationen können über den Recovery-Flow angestoßen werden.
 - Rate Limiter und IP-Allowlist für Recovery-Funktionen vorgesehen.
 - Grundlage für Wiederherstellung und Wartung nach fehlgeschlagenen Updates oder Migrationsproblemen.
-
-**Quellen:**
-- `core/src/Module/Core/UI/Controller/SystemRecoveryController.php`
-- `core/config/services.yaml`
 
 ---
 
@@ -169,9 +139,6 @@ Die Modul-Registry enthält folgende Bereiche:
 
 Damit sind die zentralen Produktbereiche für Hosting-, Gameserver-, Voice- und Abrechnungsfunktionen in der Beta-Version vorbereitet.
 
-**Quelle:**
-- `core/src/Module/Core/Application/ModuleRegistry.php`
-
 ---
 
 ## 9) API-Versionierung
@@ -182,13 +149,6 @@ Damit sind die zentralen Produktbereiche für Hosting-, Gameserver-, Voice- und 
 - Mehrere Controller nutzen Legacy- und v1-Routen auf denselben Actions.
 - Deprecation-Metadaten für Legacy-Routen sind vorbereitet.
 - v1-Routen erhalten keine Legacy-Deprecation-Header.
-
-**Quellen:**
-- `core/src/Module/Teamspeak/UI/Controller/Api/Ts3InstanceApiController.php`
-- `core/src/Module/Ports/UI/Controller/Api/PortPoolApiController.php`
-- `core/src/Module/PanelCustomer/UI/Controller/Api/BackupApiController.php`
-- `core/src/Module/Core/EventSubscriber/ApiDeprecationSubscriber.php`
-- `core/tests/EventSubscriber/ApiDeprecationSubscriberTest.php`
 
 ---
 
@@ -202,11 +162,6 @@ Folgende Agent-v1-Endpunkte sind implementiert:
 - `/api/v1/agent/jobs`
 
 Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-Abholung vorhanden.
-
-**Quellen:**
-- `core/src/Module/Nodes/UI/Controller/Agent/AgentRegistrationController.php`
-- `core/src/Module/Nodes/UI/Controller/Agent/AgentBootstrapController.php`
-- `core/src/Module/PanelCustomer/UI/Controller/Api/AgentApiController.php`
 
 ---
 
@@ -222,11 +177,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Agenten können für zentrale Aufgaben wie Instanzen, Dateien, Backups, DNS und Datenbanken genutzt werden.
 - CI- und Release-Pipelines bauen Linux- und Windows-Binaries.
 - Checksummen und Release-Assets werden für Agent-Releases erzeugt.
-
-**Quellen:**
-- `agent/internal/config/config.go`
-- `.github/workflows/ci-agent.yml`
-- `.github/workflows/release-agent.yml`
 
 ---
 
@@ -293,10 +243,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Request-IDs werden für bessere Nachvollziehbarkeit gesetzt.
 - Grundlage für kundenbezogene Verwaltung von Gameservern, Backups, Addons und Reinstallationen.
 
-**Quellen:**
-- `core/public/js/gameserver/*.js`
-- `core/public/js/gameserver/shared/apiClient.js`
-
 ---
 
 ## 16) Adminbereich
@@ -336,11 +282,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Logging für Installations-, Start- und Pfadprobleme verbessert.
 - Grundlage für standardisierte Gameserver-Bereitstellung geschaffen.
 
-**Quellen:**
-- `core/public/js/gameserver/*.js`
-- `agent/cmd/agent/sniper.go`
-- `agent/cmd/agent/instance.go`
-
 ---
 
 ## 18) Addons & Plugins
@@ -356,13 +297,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Fehlerhafte GitHub-Asset-Auflösungen liefern saubere Fehler zurück.
 - Grundlage für aktuellere und wartbarere Plugin-Installationen geschaffen.
 
-**Quellen:**
-- `GithubReleaseAssetUrlResolver`
-- `CustomerInstanceActionApiController`
-- `CustomerInstanceAddonsApiController`
-- `AdminPluginCatalogController`
-- `GameTemplateSeedCatalog`
-
 ---
 
 ## 19) TeamSpeak 3
@@ -374,9 +308,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - TS3 ist in die allgemeine Instanz- und Systemstruktur eingebunden.
 - Aktionen wie Starten, Stoppen, Neustarten und Verwalten sind als typische Instanzaktionen vorgesehen.
 - Prüfung von Ports, DNS und Startparametern ist als Betriebsprozess vorgesehen.
-
-**Quelle:**
-- `core/src/Module/Teamspeak/UI/Controller/Api/Ts3InstanceApiController.php`
 
 ---
 
@@ -399,12 +330,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Asset-Informationen wie Name, Größe, Release-Tag und URL können verarbeitet werden.
 - Archivvalidierung erkennt fehlerhafte oder beschädigte Downloads besser.
 
-**Quellen:**
-- `TeamspeakVersionNormalizer`
-- `Teamspeak6GithubUpdateProvider`
-- `TeamspeakUpdateService`
-- `UpdateResult`
-
 ---
 
 ## 21) TS Virtual Servers
@@ -412,9 +337,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Bereich `TS Virtual Servers` ist als experimentelles Modul in der Modul-Registry vorhanden.
 - Grundlage für spätere Verwaltung virtueller TeamSpeak-Server vorbereitet.
 - Modul ist als experimentell zu betrachten.
-
-**Quelle:**
-- `core/src/Module/Core/Application/ModuleRegistry.php`
 
 ---
 
@@ -429,9 +351,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Grundlage für kundenbezogene Webspace-Verwaltung geschaffen.
 - Vorbereitung für automatisierte Webspace-Bereitstellung vorhanden.
 
-**Quelle:**
-- `core/src/Module/Core/Application/ModuleRegistry.php`
-
 ---
 
 ## 23) Mail-System
@@ -444,9 +363,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Grundlage für kundenbezogene Mail-Verwaltung geschaffen.
 - Automatisierte Mail-Aktionen können über Agenten- und Job-Systeme vorbereitet werden.
 
-**Quelle:**
-- `core/src/Module/Core/Application/ModuleRegistry.php`
-
 ---
 
 ## 24) DNS-System
@@ -456,9 +372,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - DNS-Workflows können mit Webspace-, Mail- und Voice-Diensten verbunden werden.
 - DNS-Prüfungen sind insbesondere für TeamSpeak- und Hostingdienste relevant.
 - Grundlage für automatisierte DNS-Aktionen geschaffen.
-
-**Quelle:**
-- `core/src/Module/Core/Application/ModuleRegistry.php`
 
 ---
 
@@ -477,11 +390,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Korrektur des `port_pools.node_id` Datenbankschemas enthalten.
 - Datenbankmigrationen für Foreign Keys, Indexe und Spaltentypen ergänzt.
 
-**Quellen:**
-- `core/src/Module/Core/Application/DatabaseTableService.php`
-- `core/src/Module/Ports/UI/Controller/Api/PortPoolApiController.php`
-- Doctrine-Migrations im Core
-
 ---
 
 ## 26) Firewall & Port-Verwaltung
@@ -494,10 +402,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Prüfung von Ports ist als Betriebsprozess für TeamSpeak und andere Dienste vorgesehen.
 - Grundlage für sichere Dienstfreigaben und portbasierte Zuweisungen geschaffen.
 
-**Quellen:**
-- `core/src/Module/Ports/UI/Controller/Api/PortPoolApiController.php`
-- Migration `Version20260527140000`
-
 ---
 
 ## 27) Backup & Restore
@@ -508,10 +412,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Vor größeren Änderungen wird Snapshot oder Backup empfohlen.
 - Datenbank-Backup-Fähigkeit und Restore-Test sind als Prüfpunkt vorgesehen.
 - Grundlage für Recovery- und Rollback-Prozesse vorhanden.
-
-**Quellen:**
-- `core/public/js/gameserver/backups*.js`
-- `core/src/Module/PanelCustomer/UI/Controller/Api/BackupApiController.php`
 
 ---
 
@@ -527,9 +427,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
   - Provisionierung
 - Grundlage für spätere produktive Billing- und Zahlungsprozesse geschaffen.
 
-**Quelle:**
-- `core/src/Module/Core/Application/ModuleRegistry.php`
-
 ---
 
 ## 29) Sicherheit
@@ -544,12 +441,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Archivvalidierung reduziert Risiken durch fehlerhafte oder falsch ausgelieferte Downloads.
 - Legacy-API-Nutzung wird über Deprecation-Metadaten kenntlich gemacht.
 
-**Quellen:**
-- `core/src/Infrastructure/Config/DbConfigProvider.php`
-- `core/src/Module/Setup/Application/InstallEnvBootstrap.php`
-- `core/src/Module/Core/UI/Controller/SystemRecoveryController.php`
-- `core/config/services.yaml`
-
 ---
 
 ## 30) Übersetzungen
@@ -562,10 +453,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
   - Starten
   - Stoppen
   - Neustart
-
-**Quellen:**
-- `core/translations/portal.de.yaml`
-- `core/translations/portal.en.yaml`
 
 ---
 
@@ -582,14 +469,6 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Tests für Gameserver-/SteamCMD-Pfadlogik ergänzt.
 - Syntaxprüfungen für geänderte PHP-Dateien durchgeführt.
 - CI-/Release-Workflows für Agent-Binaries vorhanden.
-
-**Quellen:**
-- `core/tests/EventSubscriber/ApiDeprecationSubscriberTest.php`
-- `core/tests/Controller/DatabaseApiControllerJobsRouteTest.php`
-- `core/tests/Controller/DatabaseRowEditControllerTest.php`
-- `agent/cmd/agent/sniper_path_test.go`
-- `.github/workflows/ci-agent.yml`
-- `.github/workflows/release-agent.yml`
 
 ---
 
@@ -640,20 +519,11 @@ Damit ist die Grundlage für Agent-Registrierung, Bootstrap, Heartbeats und Job-
 - Tests bestätigen Deprecation-Header auf Legacy-Routen.
 - Tests bestätigen, dass v1-Routen keine Legacy-Deprecation-Header erhalten.
 
-**Quellen:**
-- `core/src/Module/Core/EventSubscriber/ApiDeprecationSubscriber.php`
-- `core/tests/EventSubscriber/ApiDeprecationSubscriberTest.php`
-
 ## Migrationen
 
 - Deployment- und Update-Skripte führen Doctrine-Migrationen im Lifecycle aus.
 - Datenbankschema-Korrekturen, unter anderem bei `port_pools.node_id`, sind Bestandteil der aktuellen Beta-Linie.
 - Recovery-Flow kann Migrationen im Wartungs-/Fehlerfall triggern.
-
-**Quellen:**
-- `core/deploy/post-deploy.sh`
-- `core/deploy/easywi-core-runner`
-- `core/src/Module/Core/UI/Controller/SystemRecoveryController.php`
 
 ---
 
