@@ -1,99 +1,3 @@
-[Matlord93](https://github.com/Matlord93)
-    [webinterface](https://github.com/Matlord93/webinterface)
-
-Repository navigation
-
-    [Code](https://github.com/Matlord93/webinterface)
-    [Issues2 (2)](https://github.com/Matlord93/webinterface/issues)
-    [Pull requests](https://github.com/Matlord93/webinterface/pulls)
-    [Agents](https://github.com/Matlord93/webinterface/agents?author=Matlord93)
-    [Projects](https://github.com/Matlord93/webinterface/projects)
-    [Security and quality](https://github.com/Matlord93/webinterface/security)
-    [Insights](https://github.com/Matlord93/webinterface/network/dependencies)
-    [Settings](https://github.com/Matlord93/webinterface/settings)
-
-    [webinterface](https://github.com/Matlord93/webinterface/tree/main)/[wiki](https://github.com/Matlord93/webinterface/tree/main/wiki)
-
-/
-in
-[main](https://github.com/Matlord93/webinterface/tree/main)
-
-    Edit
-    Preview
-
-Indent mode
-Indent size
-Line wrap mode
-Editing Shared-Storage-Hetzner.md file contents
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
 # Shared Storage auf einem neuen Hetzner-Node
 
 [English](Shared-Storage-Hetzner.en.md) · [Shared Storage einrichten](Shared-Storage.md) · [Bestehenden Node nachrüsten](Shared-Storage-Nachruesten.md)
@@ -163,5 +67,22 @@ sudo blkid -s UUID -o value "$DATA_DEV"
 ```
 
 Ergänze in `/etc/fstab` genau einen Eintrag für diesen Mountpoint. Setze die tatsächlich ausgegebene UUID ein.
-Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
-Attach files by dragging & dropping, selecting or pasting them.
+
+```fstab
+UUID=<BTRFS-UUID> /srv/easywi/instances btrfs defaults 0 0
+```
+
+```bash
+sudo findmnt --verify --verbose
+sudo mount /srv/easywi/instances
+findmnt --mountpoint /srv/easywi/instances -o TARGET,SOURCE,FSTYPE,OPTIONS
+df -h -- /srv/easywi/instances
+```
+
+Hetzner Cloud Backups und Snapshots des Servers erfassen angehängte Volumes nicht. Lege für die darauf liegenden Spiele, Spielstände und Konfigurationen eine eigene Sicherung an. Für eine Installation mit eigener Partitionierung des Systemdatenträgers kannst du eine passende ISO für die Serverarchitektur verwenden. Für Wartung gibt es den separaten Cloud-Rescue-Modus in der Hetzner Console. [Cloud Backups und Snapshots](https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/) · [Cloud-FAQ zu eigenen ISOs](https://docs.hetzner.com/cloud/servers/faq/#how-can-i-get-a-custom-iso) · [Cloud-Rescue-System](https://docs.hetzner.com/cloud/servers/getting-started/rescue-system/)
+
+## Easy-Wi am neuen Mount einrichten
+
+1. Installiere den Agenten und registriere den Node im Panel. Trage anschließend `/srv/easywi/instances` in den erlaubten Installationsverzeichnissen des Nodes im Panel und in der Agent-Konfiguration ein. Hinterlege beim Agent-Dienst die Mount-Abhängigkeit `RequiresMountsFor=/srv/easywi/instances` und prüfe sie zusammen mit dem `fstab`-Eintrag nach einem Neustart. [Easy-Wi-Installation](Installation.md) · [Pool im Agenten und Panel einrichten](Shared-Storage.md#pool-im-agenten-und-im-panel-einrichten)
+2. Öffne **Admin → Webinterface Einstellungen → Gameserver → Btrfs und Reflinks prüfen**. Wähle den neuen Node und den exakten Poolpfad. Prüfe, dass Reflinks und atomarer Verzeichnistausch erfolgreich sind. Danach kannst du eine unterstützte Vorlage mit Shared Storage installieren. [Shared Storage einrichten](Shared-Storage.md)
+3. Für einen laufenden Node mit Spielständen verwende die Nachrüstanleitung mit Datensicherung und geplantem Umzug. [Bestehenden Node nachrüsten](Shared-Storage-Nachruesten.md)
