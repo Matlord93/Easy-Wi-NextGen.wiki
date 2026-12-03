@@ -9,9 +9,9 @@ Entry point for operations, development, and API topics of the panel based stric
 - [API Versioning](API-Versionierung.en.md)
 - [API Documentation](API-Dokumentation.en.md)
 - [Documentation (Admin/Ops Manual)](Dokumentation.en.md)
-- [Shared Storage for gameservers](Shared-Storage.en.md)
-  - [Retrofit Shared Storage on an existing node](Shared-Storage-Nachruesten.en.md)
-  - [Set up Shared Storage on Hetzner](Shared-Storage-Hetzner.en.md)
+- [Shared Storage for gameservers](Shared‐Storage.en.md)
+  - [Retrofit Shared Storage on an existing node](Shared‐Storage‐Nachruesten.en.md)
+  - [Set up Shared Storage on Hetzner](Shared‐Storage‐Hetzner.en.md)
 
 ## Language
 - German: [Home (DE)](Home.md)
