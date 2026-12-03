@@ -1,6 +1,6 @@
 # Shared Storage on a new Hetzner node
 
-[Deutsch](Shared-Storage-Hetzner.md) · [Set up Shared Storage](Shared-Storage.en.md) · [Retrofit an existing node](Shared-Storage-Nachruesten.en.md)
+[Deutsch](Shared‐Storage‐Hetzner.md) · [Set up Shared Storage](Shared‐Storage.en.md) · [Retrofit an existing node](Shared‐Storage‐Nachruesten.en.md)
 
 Use a separate Btrfs data pool for game servers at `/srv/easywi/instances`. The operating system can stay on ext4. On a Hetzner Dedicated Root Server, set up the partitions in the Robot Rescue System. On a Hetzner Cloud Server, attach a separately formatted Cloud Volume.
 
