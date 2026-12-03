@@ -83,6 +83,8 @@ Quelle: `core/src/Infrastructure/Config/DbConfigProvider.php`, `core/config/pack
 
 Quelle: `agent/internal/config/config.go`.
 
+Die Pfade für gemeinsam genutzte Gameserver-Builds und ihre Prüfung im Panel findest du unter [Shared Storage](Shared-Storage.md). Für vorhandene Nodes nutze die [Anleitung zum Nachrüsten](Shared-Storage-Nachruesten.md).
+
 ## Deployment
 - **Post-Deploy Script:** composer install (no-dev), cache clear, migrations, cache warmup, permissions.  
   Quelle: `core/deploy/post-deploy.sh`.
@@ -116,6 +118,12 @@ Quelle: `core/migrations/*`, `core/deploy/post-deploy.sh`, `core/src/Module/Core
 - GitHub-basierte Update/Release-Prüfung und Workflow-Dispatch über konfigurierte Repositories/Tokens.
 - UniFi-Integration mit eigener API-Client/Sync-Logik.
 
+UniFi-Portänderungen werden innerhalb derselben Datenbanktransaktion in `unifi_sync_requests` vorgemerkt und erst nach dem Commit verarbeitet. Vor dem Einsatz müssen die Migrationen `Version20261117190000` (Outbox) und `Version20261117191000` (Löschen ausschließlich instanzeigener Portzuweisungen per Fremdschlüssel) eingespielt werden. Die Outbox enthält absichtlich keinen Fremdschlüssel auf Instanzen, damit auch nach deren Löschung die zugehörigen Routerregeln entfernt werden können.
+
+Der vorhandene zentrale Scheduler verarbeitet die Aufgabe `unifi.ports.sync` minütlich. Für eine unmittelbare Verarbeitung steht `php bin/console app:unifi:drain-sync --limit=20` im Verzeichnis `core` bereit. Ein zusätzlicher Messenger-Worker ist dafür nicht erforderlich; auch bei `MESSENGER_TRANSPORT_DSN=sync://` erfolgen keine Routeraufrufe während eines Doctrine-Flushs. Fehlversuche bleiben mit exponentiellem Backoff (30 Sekunden bis eine Stunde) erhalten und werden protokolliert. Ist UniFi deaktiviert, bleiben Änderungen zur späteren Verarbeitung vorgemerkt und werden als zurückgestellt statt als angewendet gezählt.
+
+Automatische instanzbezogene Verarbeitung betrifft ausschließlich `PANEL-{Instanz-ID}-...`-Regeln. Manuelle UniFi-Regeln, unabhängige Routerregeln und Regeln anderer Instanzen bleiben dabei erhalten. Manuelle und globale Vorschau-/Synchronisierungsfunktionen bleiben verfügbar.
+
 Quelle: `core/config/services.yaml`, `core/src/Module/Unifi/Application/UnifiApiClient.php`, `core/src/Module/Unifi/Application/UnifiPortSyncService.php`.
 
 ## Troubleshooting-Playbook
@@ -131,6 +139,11 @@ Quelle: `core/src/Module/Core/UI/Controller/SystemHealthController.php`, `script
 - **Agent:** Go-Dienst für Node-nahe Ausführung.
 - **Update-Job:** JSON-definierter Auftrag im `srv/update/jobs` Verzeichnis.
 - **Legacy API:** `/api/*` ohne `/api/v1/*` mit Deprecation/Sunset-Header.
+
+## Offene Punkte / TODO (aus Code nicht ableitbar)
+- Kein dokumentierter Backup/Restore-Prozess für Datenbank-Dumps außerhalb des Update-Runners.
+- Keine Alerting-Regeln (z. B. Prometheus/Grafana) im Repo gefunden.
+- Keine K8s/Helm/Terraform/Ansible-Artefakte gefunden.
 
 ## Letzte Aktualisierung
 2026-02-23
