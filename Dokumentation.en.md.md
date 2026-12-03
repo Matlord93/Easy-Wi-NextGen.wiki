@@ -83,6 +83,8 @@ Source: `core/src/Infrastructure/Config/DbConfigProvider.php`, `core/config/pack
 
 Source: `agent/internal/config/config.go`.
 
+See [Shared Storage](Shared-Storage.en.md) for gameserver storage paths and the checks available in the panel. Use the [retrofit guide](Shared-Storage-Nachruesten.en.md) for existing nodes.
+
 ## Deployment
 - **Post-deploy script:** composer install (no-dev), cache clear, migrations, cache warmup, permissions.  
   Source: `core/deploy/post-deploy.sh`.
@@ -131,6 +133,11 @@ Source: `core/src/Module/Core/UI/Controller/SystemHealthController.php`, `script
 - **Agent:** Go service for node-side execution.
 - **Update job:** JSON-defined operation in `srv/update/jobs`.
 - **Legacy API:** `/api/*` without `/api/v1/*`, marked by deprecation/sunset headers.
+
+## Open points / TODO (not derivable from code)
+- No documented backup/restore process for DB dumps outside the update runner.
+- No alerting rules (for example Prometheus/Grafana) found in repository.
+- No K8s/Helm/Terraform/Ansible artifacts found in repository.
 
 ## Last update
 2026-02-23
