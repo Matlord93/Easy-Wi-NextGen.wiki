@@ -2,8 +2,8 @@
 
 Shared Storage keeps one verified build per node, installation pool and game version under `.easywi-game-builds`. Each instance has a complete file tree with its own names and permissions. Reflinks share unchanged blocks with the depot. Changes to save games, settings, plug-ins and logs take up private space.
 
-- [Add Shared Storage to an existing node](Shared-Storage-Nachruesten.en.md)
-- [Set up a new Hetzner server for Shared Storage](Shared-Storage-Hetzner.en.md)
+- [Add Shared Storage to an existing node](Shared‐Storage‐Nachruesten.en.md)
+- [Set up a new Hetzner server for Shared Storage](Shared‐Storage‐Hetzner.en.md)
 - [Deutsche Fassung](Shared-Storage.md)
 
 ## Requirements
