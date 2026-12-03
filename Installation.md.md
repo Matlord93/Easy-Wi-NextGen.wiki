@@ -17,6 +17,8 @@ Dieses Dokument beschreibt die vollständige Installation des **Easy-Wi NextGen*
 - `curl` oder `wget`
 - `sha256sum`
 
+Für Gameserver mit gemeinsam genutzten Builds findest du die Anforderungen und die Einrichtung unter [Shared Storage](Shared-Storage.md). Für bereits eingerichtete Nodes gibt es die Anleitung zum [Nachrüsten von Shared Storage](Shared-Storage-Nachruesten.md). Für Hetzner beschreibt die [Anbieteranleitung](Shared-Storage-Hetzner.md) die Schritte für Cloud- und Dedicated-Server.
+
 ## 2) Server vorbereiten
 
 1. **System aktualisieren**
@@ -36,7 +38,7 @@ Dieses Dokument beschreibt die vollständige Installation des **Easy-Wi NextGen*
 ### A) Automatischer Installer (Linux)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/easywi/easywi/main/installer/easywi-installer-panel-linux.sh -o easywi-installer-panel-linux.sh
+curl -fsSL https://raw.githubusercontent.com/Matlord93/Easy-Wi-NextGen/main/installer/easywi-installer-panel-linux.sh -o easywi-installer-panel-linux.sh
 chmod +x easywi-installer-panel-linux.sh
 sudo ./easywi-installer-panel-linux.sh \
   --mode standalone \
@@ -51,15 +53,23 @@ sudo ./easywi-installer-panel-linux.sh \
 
 Nach dem Installer `/install` im Browser aufrufen und Admin-Account anlegen.
 
+> Hinweis zu MariaDB/MySQL: Nutze für das Panel einen eigenen DB-User (z. B. `easywi`) statt `root`.
+> Auf Debian/Ubuntu ist `root@localhost` oft per `unix_socket` abgesichert und führt sonst zu
+> `SQLSTATE[HY000] [1698] Access denied` in der Panel-Laufzeit.
+
 ### B) Automatischer Installer (Windows)
 
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force
-Invoke-WebRequest -Uri https://raw.githubusercontent.com/easywi/easywi/main/installer/easywi-installer-panel-windows.ps1 -OutFile easywi-installer-panel-windows.ps1
-.\easywi-installer-panel-windows.ps1 -InstallDir C:\easywi -DbPassword "<PASSWORT>"
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/Matlord93/Easy-Wi-NextGen/main/installer/easywi-installer-menu-windows.ps1 -OutFile easywi-installer-menu-windows.ps1
+.\easywi-installer-menu-windows.ps1 -Mode PanelAgent -InstallDir C:\easywi -DbPassword "<PASSWORT>" -CoreUrl "https://panel.example.com" -BootstrapToken "<TOKEN>"
 ```
 
-### C) Standalone / Manuell
+Für reine Webinterface-Installationen `-Mode Panel` verwenden; für reine Agent-Installationen `-Mode Agent`. Ohne `-Mode` startet das interaktive Windows-Menü.
+
+### C) Standalone / Manuell (ohne Installer)
+
+Diese Anleitung ist für alle, die den Installer nicht nutzen möchten oder können.
 
 1. **Quellcode bereitstellen**
    ```bash
@@ -72,20 +82,53 @@ Invoke-WebRequest -Uri https://raw.githubusercontent.com/easywi/easywi/main/inst
    composer install --no-dev --optimize-autoloader
    ```
 
-3. **Umgebung konfigurieren**
+3. **Benötigte Pakete installieren**
+   - Debian/Ubuntu (Beispiel):
+     ```bash
+     apt update && apt -y install \
+       nginx \
+       mariadb-server \
+       php8.4 php8.4-fpm php8.4-cli php8.4-common \
+       php8.4-mysql php8.4-pgsql php8.4-xml php8.4-intl php8.4-mbstring \
+       php8.4-curl php8.4-zip php8.4-gd \
+       git unzip curl
+     ```
+   - RHEL/Alma/Rocky (Beispiel):
+     ```bash
+     dnf -y install \
+       nginx \
+       mariadb-server \
+       php php-fpm php-cli php-common \
+       php-mysqlnd php-pgsql php-xml php-intl php-mbstring \
+       php-curl php-zip php-gd \
+       git unzip curl
+     ```
+   - Optional: Ersetze MariaDB durch PostgreSQL, falls gewünscht.
+
+4. **Umgebung konfigurieren**
    - `.env` oder `.env.local` anlegen
    - Wichtige Einträge:
-     - `DATABASE_URL=mysql://user:pass@127.0.0.1:3306/easywi`
      - `APP_ENV=prod`
+     - `APP_SECRET=<einzigartiger_wert>`
+     - `TRUSTED_PROXIES=127.0.0.1`
+     - `TRUSTED_HOSTS=^(panel\.example\.com)$`
+   - DB- und SFTP-Credentials werden **nicht** in `.env` gespeichert (siehe [Fehlerbehebung](Fehlerbehebung.md)).
 
-4. **Migrationen ausführen**
+5. **Datenbank vorbereiten**
    ```bash
+   php bin/console doctrine:database:create --if-not-exists
    php bin/console doctrine:migrations:migrate
    ```
 
-5. **Webserver konfigurieren**
+6. **Webserver konfigurieren**
    - Document Root auf `core/public` setzen
    - PHP-FPM aktivieren
+   - Optional: HTTPS/TLS via Reverse-Proxy oder Let’s Encrypt
+
+7. **Erstinstallation im Browser**
+   - Panel öffnen und `/install` aufrufen
+   - Admin-Account anlegen
+   - Danach `/install` deaktiviert
 
 ### D) Plesk
 
@@ -111,7 +154,7 @@ Invoke-WebRequest -Uri https://raw.githubusercontent.com/easywi/easywi/main/inst
 ### Automatisch (empfohlen)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/easywi/easywi/main/installer/easywi-installer-linux.sh -o easywi-installer-linux.sh
+curl -fsSL https://raw.githubusercontent.com/Matlord93/Easy-Wi-NextGen/main/installer/easywi-installer-linux.sh -o easywi-installer-linux.sh
 chmod +x easywi-installer-linux.sh
 sudo ./easywi-installer-linux.sh \
   --core-url https://panel.example.com \
@@ -125,11 +168,18 @@ systemctl status easywi-agent.service
 journalctl -u easywi-agent.service -n 50 --no-pager
 ```
 
+> Hinweis: Der normale `easywi-agent` stellt die internen Game-/Sinusbot-Endpunkte bereits mit bereit.
+> Separate `gamesvc`/`sinusbotsvc` Dienste sind bei der Linux-Installation nicht erforderlich.
+
+> Hinweis: Der **Bootstrap-Token** wird erst nach der Panel-Ersteinrichtung erzeugt.
+> Falls das Panel noch nicht eingerichtet ist, zuerst die Panel-Installation abschließen
+> oder die manuelle Agent-Installation verwenden.
+
 ### Manuell
 
 1. **Binary herunterladen**
    ```bash
-   curl -fsSL https://github.com/easywi/easywi/releases/latest/download/easywi-agent-linux-amd64 -o /usr/local/bin/easywi-agent
+   curl -fsSL https://github.com/Matlord93/Easy-Wi-NextGen/releases/latest/download/easywi-agent-linux-amd64 -o /usr/local/bin/easywi-agent
    chmod +x /usr/local/bin/easywi-agent
    ```
 
@@ -165,7 +215,7 @@ journalctl -u easywi-agent.service -n 50 --no-pager
 
 4. **Runner (optional)**
    ```bash
-   curl -fsSL https://github.com/easywi/easywi/releases/latest/download/easywi-runner-linux-amd64 -o /usr/local/bin/easywi-runner
+   curl -fsSL https://github.com/Matlord93/Easy-Wi-NextGen/releases/latest/download/easywi-runner-linux-amd64 -o /usr/local/bin/easywi-runner
    chmod +x /usr/local/bin/easywi-runner
    ```
 
