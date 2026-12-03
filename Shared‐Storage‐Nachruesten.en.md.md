@@ -1,6 +1,6 @@
 # Add Shared Storage to an existing Linux node
 
-A separate empty Btrfs data volume is the simplest way to add Shared Storage to a running node. New shared gameservers can use that volume while existing instances continue to use their current storage. Schedule a separate maintenance window when moving an existing instance. [Requirements and supported games](Shared-Storage.en.md) · [Deutsch](Shared-Storage-Nachruesten.md)
+A separate empty Btrfs data volume is the simplest way to add Shared Storage to a running node. New shared gameservers can use that volume while existing instances continue to use their current storage. Schedule a separate maintenance window when moving an existing instance. [Requirements and supported games](Shared-Storage.en.md) · [Deutsch](Shared‐Storage‐Nachruesten.md)
 
 ## 1. Identify the current storage and target device
 
