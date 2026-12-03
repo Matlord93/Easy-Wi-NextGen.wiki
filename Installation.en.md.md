@@ -22,6 +22,8 @@ Use the provided installer scripts from `installer/` and complete setup through 
 - Configure API URL and token.
 - Start and enable `easywi-agent.service`.
 
+For gameservers with shared builds, see the requirements and setup in [Shared Storage](Shared-Storage.en.md). Use the [retrofit guide](Shared-Storage-Nachruesten.en.md) for existing nodes. The [Hetzner guide](Shared-Storage-Hetzner.en.md) covers Cloud and Dedicated servers.
+
 ## Next steps
 - [First Steps](Erste-Schritte.en.md)
 - [Panel Handbook](Panel-Handbuch.en.md)
