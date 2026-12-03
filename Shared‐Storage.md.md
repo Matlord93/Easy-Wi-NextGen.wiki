@@ -2,9 +2,9 @@
 
 Shared Storage legt pro Node, Installationspool und Spielversion einen geprüften Build in `.easywi-game-builds` ab. Neue Instanzen erhalten vollständige Dateibäume mit eigenen Dateinamen und Rechten. Reflinks teilen die unveränderten Datenblöcke mit dem Depot. Änderungen an Spielständen, Konfigurationen, Plug-ins und Logs benötigen eigenen Platz.
 
-- [Shared Storage auf einem bestehenden Node nachrüsten](Shared-Storage-Nachruesten.md)
-- [Einen Hetzner-Server neu für Shared Storage einrichten](Shared-Storage-Hetzner.md)
-- [English version](Shared-Storage.en.md)
+- [Shared Storage auf einem bestehenden Node nachrüsten](Shared‐Storage‐Nachruesten.md)
+- [Einen Hetzner-Server neu für Shared Storage einrichten](Shared‐Storage‐Hetzner.md)
+- [English version](Shared‐Storage.en.md)
 
 ## Voraussetzungen
 
