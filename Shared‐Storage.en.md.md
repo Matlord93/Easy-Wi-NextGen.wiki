@@ -4,7 +4,7 @@ Shared Storage keeps one verified build per node, installation pool and game ver
 
 - [Add Shared Storage to an existing node](Shared‐Storage‐Nachruesten.en.md)
 - [Set up a new Hetzner server for Shared Storage](Shared‐Storage‐Hetzner.en.md)
-- [Deutsche Fassung](Shared-Storage.md)
+- [Deutsche Fassung](Shared‐Storage.md)
 
 ## Requirements
 
