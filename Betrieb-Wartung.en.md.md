@@ -14,6 +14,10 @@ This page covers safe day-to-day operations.
 - Watch webserver/PHP logs, application logs and `journalctl -u easywi-agent.service`.
 - Track panel and agent health checks.
 
+## Gameserver Shared Storage
+
+The [Shared Storage guide](Shared-Storage.en.md) covers storage diagnostics, installation modes and daily build updates. For an existing node, the [retrofit guide](Shared-Storage-Nachruesten.en.md) covers preparing a storage pool and checking it after the migration.
+
 ## Security
 - Enforce TLS, firewall least-open ports, strong credentials and token hygiene.
 
