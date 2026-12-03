@@ -1,6 +1,6 @@
 # Shared Storage auf einem bestehenden Linux-Node nachrüsten
 
-Bei einem laufenden Node ist ein zusätzlicher, leerer Btrfs-Datenpool der einfachste Weg. Du kannst neue Shared-Gameserver darauf bereitstellen und die bestehenden Server weiter auf ihrem bisherigen Volume betreiben. Für den Umzug einer bestehenden Instanz planst du separat ein Wartungsfenster. [Voraussetzungen und unterstützte Spiele](Shared-Storage.md) · [English](Shared‐Storage‐Nachruesten.en.md)
+Bei einem laufenden Node ist ein zusätzlicher, leerer Btrfs-Datenpool der einfachste Weg. Du kannst neue Shared-Gameserver darauf bereitstellen und die bestehenden Server weiter auf ihrem bisherigen Volume betreiben. Für den Umzug einer bestehenden Instanz planst du separat ein Wartungsfenster. [Voraussetzungen und unterstützte Spiele](Shared‐Storage.md) · [English](Shared‐Storage‐Nachruesten.en.md)
 
 ## 1. Speicherpfad und Zielgerät ermitteln
 
