@@ -9,7 +9,7 @@ Einstiegspunkt für Betrieb, Entwicklung und API-Themen des Panels auf Basis der
 - [API-Versionierung](API-Versionierung.md)
 - [API-Dokumentation](API-Dokumentation.md)
 - [Dokumentation (Admin/Ops-Handbuch)](Dokumentation.md)
-- [Shared Storage für Gameserver](Shared-Storage.md)
+- [Shared Storage für Gameserver](Shared‐Storage.md)
   - [Shared Storage auf einem bestehenden Node nachrüsten](Shared-Storage-Nachruesten.md)
   - [Shared Storage bei Hetzner einrichten](Shared-Storage-Hetzner.md)
 
