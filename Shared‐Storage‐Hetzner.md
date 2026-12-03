@@ -1,38 +1,134 @@
-# Shared Storage on a new Hetzner node
+[Matlord93](https://github.com/Matlord93)
+    [webinterface](https://github.com/Matlord93/webinterface)
 
-[Deutsch](Shared-Storage-Hetzner.md) · [Set up Shared Storage](Shared-Storage.en.md) · [Retrofit an existing node](Shared-Storage-Nachruesten.en.md)
+Repository navigation
 
-Use a separate Btrfs data pool for game servers at `/srv/easywi/instances`. The operating system can stay on ext4. On a Hetzner Dedicated Root Server, set up the partitions in the Robot Rescue System. On a Hetzner Cloud Server, attach a separately formatted Cloud Volume.
+    [Code](https://github.com/Matlord93/webinterface)
+    [Issues2 (2)](https://github.com/Matlord93/webinterface/issues)
+    [Pull requests](https://github.com/Matlord93/webinterface/pulls)
+    [Agents](https://github.com/Matlord93/webinterface/agents?author=Matlord93)
+    [Projects](https://github.com/Matlord93/webinterface/projects)
+    [Security and quality](https://github.com/Matlord93/webinterface/security)
+    [Insights](https://github.com/Matlord93/webinterface/network/dependencies)
+    [Settings](https://github.com/Matlord93/webinterface/settings)
 
-## Dedicated Root Server in Robot
+    [webinterface](https://github.com/Matlord93/webinterface/tree/main)/[wiki](https://github.com/Matlord93/webinterface/tree/main/wiki)
 
-### Boot Rescue and identify the target drives
+/
+in
+[main](https://github.com/Matlord93/webinterface/tree/main)
 
-1. Open the server in **Hetzner Robot** and activate the Linux Rescue System on the **Rescue** tab with your SSH key or the provided credentials. Activation applies to the next boot. Restart the server for installation and connect over SSH as `root`. The Rescue System has its own SSH host key. Verify the fingerprint if it differs. [Hetzner Rescue System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system/)
-2. Match the device paths, capacities, models and serial numbers against your order. **installimage partitions and formats the selected drives.** Use this section on a new server or a server explicitly approved for reinstallation. Back up existing data elsewhere first and verify the backup. [Hetzner installimage](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/)
+    Edit
+    Preview
+
+Indent mode
+Indent size
+Line wrap mode
+Editing Shared-Storage-Hetzner.md file contents
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+# Shared Storage auf einem neuen Hetzner-Node
+
+[English](Shared-Storage-Hetzner.en.md) · [Shared Storage einrichten](Shared-Storage.md) · [Bestehenden Node nachrüsten](Shared-Storage-Nachruesten.md)
+
+Lege für Gameserver einen eigenen Btrfs-Datenpool unter `/srv/easywi/instances` an. Das Betriebssystem kann auf ext4 bleiben. Bei einem Hetzner Dedicated Root Server richtest du die Partitionen im Robot-Rescue-System ein. Bei einem Hetzner Cloud Server hängst du ein separat formatiertes Cloud Volume an.
+
+## Dedicated Root Server im Robot
+
+### Rescue starten und Zieldatenträger ermitteln
+
+1. Öffne den Server im **Hetzner Robot** und aktiviere im Tab **Rescue** das Linux-Rescue-System mit deinem SSH-Schlüssel oder den bereitgestellten Zugangsdaten. Die Aktivierung gilt für den nächsten Start. Starte den Server für die Installation neu und verbinde dich per SSH als `root`. Die Rescue-Umgebung verwendet einen eigenen SSH-Hostschlüssel. Prüfe den Fingerprint bei einer Abweichung. [Hetzner Rescue-System](https://docs.hetzner.com/robot/dedicated-server/troubleshooting/hetzner-rescue-system/)
+2. Gleiche die Geräte anhand von Pfad, Größe, Modell und Seriennummer mit deiner Bestellung ab. **installimage partitioniert und formatiert die ausgewählten Datenträger.** Führe diesen Abschnitt auf einem neuen oder ausdrücklich zur Neuinstallation freigegebenen System aus. Sichere vorhandene Daten vorher außerhalb der Zieldatenträger und prüfe die Sicherung. [Hetzner installimage](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/)
 
 ```bash
 lsblk -d -o NAME,PATH,SIZE,MODEL,SERIAL
 if test -d /sys/firmware/efi; then
-    printf 'Rescue booted in UEFI mode\n'
+    printf 'Rescue läuft im UEFI-Modus\n'
 else
-    printf 'Rescue booted in BIOS mode\n'
+    printf 'Rescue läuft im BIOS-Modus\n'
 fi
 installimage
 ```
 
-### Install Linux and the gameserver pool
+### Linux und den Gameserver-Pool installieren
 
-Choose a suitable Linux image such as Ubuntu 24.04 LTS. Check every `DRIVE` line in the editor. To mirror two entire drives, set `SWRAID 1` and `SWRAIDLEVEL 1`. installimage uses Linux software RAID and includes every selected `DRIVE` entry. For a single-drive installation, set `SWRAID 0` and leave only that drive selected. [Hetzner installimage and software RAID](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/)
+Wähle ein geeignetes Linux-Image, zum Beispiel Ubuntu 24.04 LTS. Kontrolliere im Editor alle `DRIVE`-Zeilen. Bei zwei Datenträgern, die du vollständig spiegeln möchtest, setzt du `SWRAID 1` und `SWRAIDLEVEL 1`. installimage verwendet dafür Linux-Software-RAID und berücksichtigt alle unter `DRIVE` ausgewählten Geräte. Bei einer Installation auf einem einzelnen Datenträger verwendest du `SWRAID 0` und lässt nur dessen `DRIVE`-Eintrag aktiv. [Hetzner installimage und Software-RAID](https://docs.hetzner.com/robot/dedicated-server/operating-systems/installimage/)
 
-Keep the image's generated `/boot` line and the swap line if needed. In UEFI mode, retain the generated EFI System Partition, typically `PART /boot/efi esp 256M`. Replace the existing lines for `/` and, if present, `/home` with this example. Adjust the 64 GB operating system partition to suit your node. The line using `all` consumes the remaining space and belongs last. [Hetzner UEFI](https://docs.hetzner.com/robot/dedicated-server/operating-systems/uefi/) · [installimage partition rules](https://github.com/hetzneronline/installimage/blob/65350f663b6007c6a872afc1d6a2e788bd0b97a7/functions.sh#L435)
+Erhalte die vom Image erzeugte `/boot`-Zeile und nach Bedarf die Swap-Zeile. Im UEFI-Modus bleibt auch die erzeugte EFI-Systempartition erhalten, typischerweise `PART /boot/efi esp 256M`. Ersetze die bisherigen Datenzeilen für `/` und gegebenenfalls `/home` durch dieses Beispiel. Passe die 64 GB für das Betriebssystem an den Bedarf deines Nodes an. Die Zeile mit `all` verwendet den verbleibenden Platz und steht zuletzt. [Hetzner UEFI](https://docs.hetzner.com/robot/dedicated-server/operating-systems/uefi/) · [Partitionsregeln in installimage](https://github.com/hetzneronline/installimage/blob/65350f663b6007c6a872afc1d6a2e788bd0b97a7/functions.sh#L435)
 
 ```text
 PART / ext4 64G
 PART /srv/easywi/instances btrfs all
 ```
 
-Review the final drive and partition list, save the configuration and then confirm the installation. After it succeeds, boot into the installed Linux system. With software RAID, Btrfs runs on the logical md device. Its members and status appear in `/proc/mdstat`. A native Btrfs array across individual drives requires separate configuration because installimage does not offer that layout. [Btrfs support in installimage](https://github.com/hetzneronline/installimage/blob/65350f663b6007c6a872afc1d6a2e788bd0b97a7/functions.sh#L435)
+Prüfe die endgültige Liste der Laufwerke und Partitionen, speichere die Konfiguration und bestätige erst dann die Installation. Starte nach erfolgreichem Abschluss in das installierte Linux. Bei Software-RAID liegt das Btrfs-Dateisystem auf dem logischen md-Gerät. Dessen Mitglieder und Zustand zeigt `/proc/mdstat`. Ein nativer Btrfs-Verbund über mehrere einzelne Geräte benötigt eine eigene Einrichtung, da installimage diese Layoutvariante nicht anbietet. [Btrfs-Unterstützung in installimage](https://github.com/hetzneronline/installimage/blob/65350f663b6007c6a872afc1d6a2e788bd0b97a7/functions.sh#L435)
 
 ```bash
 findmnt --mountpoint /srv/easywi/instances -o TARGET,SOURCE,FSTYPE,OPTIONS
@@ -40,25 +136,25 @@ df -h -- /srv/easywi/instances
 cat /proc/mdstat
 ```
 
-For the new pool, `findmnt` should report the exact mount point and the `btrfs` filesystem. Resolve a missing mount or degraded RAID before provisioning the agent at this path.
+Für den neuen Pool muss `findmnt` den exakten Mountpoint und `btrfs` als Dateisystem anzeigen. Kläre einen fehlenden Mount oder ein degradiertes RAID, bevor du den Agenten auf diesem Pfad provisionierst.
 
-## Hetzner Cloud with a separate gameserver Volume
+## Hetzner Cloud mit eigenem Gameserver-Volume
 
-Create the Cloud Server with a standard Linux image and your SSH key. Then create and attach an empty **Volume** in the Hetzner Console. Choose **Manually**. Automatic setup offers ext4 and XFS. For Btrfs, format and mount the device inside the guest. A Volume can be attached to one Cloud Server at a time. [Create a Hetzner Cloud Volume](https://docs.hetzner.com/cloud/volumes/getting-started/creating-a-volume/) · [Cloud Volume FAQ](https://docs.hetzner.com/cloud/volumes/faq/)
+Erstelle den Cloud Server mit einem normalen Linux-Image und deinem SSH-Schlüssel. Erstelle und verbinde danach ein leeres **Volume** in der Hetzner Console. Wähle **Manuell**. Die automatische Einrichtung bietet ext4 und XFS. Für Btrfs formatierst und mountest du das Gerät im Gast. Jedes Volume lässt sich jeweils mit einem Cloud Server verbinden. [Hetzner Cloud Volume erstellen](https://docs.hetzner.com/cloud/volumes/getting-started/creating-a-volume/) · [Cloud-Volume-FAQ](https://docs.hetzner.com/cloud/volumes/faq/)
 
-On Ubuntu or Debian, install `btrfs-progs` and verify the Volume as an administrator. Copy the actual stable device path from **Show configuration** for your Volume. The example uses `/dev/disk/by-id/scsi-0HC_Volume_YOUR_ID` as a placeholder. Match the resolved device against the Volume ID and capacity shown in the Console. [Hetzner guide to mounting a Volume](https://community.hetzner.com/tutorials/howto-linux-mount)
+Bei einer Ubuntu- oder Debian-Installation installierst du `btrfs-progs` und prüfst das Volume als Administrator. Übernimm den tatsächlichen stabilen Gerätepfad aus **Konfiguration anzeigen** des Volumes. `/dev/disk/by-id/scsi-0HC_Volume_DEINE_ID` dient unten als Platzhalter. Gleiche das aufgelöste Gerät mit der Volume-ID und der Größe aus der Console ab. [Hetzner-Anleitung zum Einhängen eines Volumes](https://community.hetzner.com/tutorials/howto-linux-mount)
 
 ```bash
 sudo apt update
 sudo apt install btrfs-progs
 
-DATA_DEV=/dev/disk/by-id/scsi-0HC_Volume_YOUR_ID
+DATA_DEV=/dev/disk/by-id/scsi-0HC_Volume_DEINE_ID
 readlink -f "$DATA_DEV"
 lsblk -o NAME,PATH,TYPE,SIZE,FSTYPE,UUID,MOUNTPOINTS "$DATA_DEV"
 sudo wipefs --no-act "$DATA_DEV"
 ```
 
-Proceed with formatting after confirming that the selected Volume is correctly identified, empty and unmounted. Any existing signature, partition or mount point requires further investigation. `mkfs.btrfs` creates a new filesystem on the specified device.
+Führe die Formatierung erst aus, wenn das gewählte Volume eindeutig identifiziert, leer und ungemountet ist. Eine vorhandene Signatur, Partition oder ein Mountpoint erfordert eine neue Prüfung. `mkfs.btrfs` erstellt ein neues Dateisystem auf dem angegebenen Gerät.
 
 ```bash
 sudo mkfs.btrfs -L easywi-games "$DATA_DEV"
@@ -66,23 +162,6 @@ sudo install -d -m 0755 /srv/easywi/instances
 sudo blkid -s UUID -o value "$DATA_DEV"
 ```
 
-Add exactly one entry for this mount point to `/etc/fstab`. Use the UUID returned by `blkid`.
-
-```fstab
-UUID=<BTRFS-UUID> /srv/easywi/instances btrfs defaults 0 0
-```
-
-```bash
-sudo findmnt --verify --verbose
-sudo mount /srv/easywi/instances
-findmnt --mountpoint /srv/easywi/instances -o TARGET,SOURCE,FSTYPE,OPTIONS
-df -h -- /srv/easywi/instances
-```
-
-Hetzner Cloud Backups and Snapshots exclude attached Volumes. Back up the games, worlds and configuration on the Volume separately. For custom system-disk partitioning, use an ISO that matches the server architecture. For maintenance, the Hetzner Console provides a separate Cloud Rescue System. [Cloud Backups and Snapshots](https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/) · [Cloud FAQ on custom ISOs](https://docs.hetzner.com/cloud/servers/faq/#how-can-i-get-a-custom-iso) · [Cloud Rescue System](https://docs.hetzner.com/cloud/servers/getting-started/rescue-system/)
-
-## Set up Easy-Wi on the new mount
-
-1. Install the agent and register the node in the panel. Then add `/srv/easywi/instances` to the node's permitted installation directories in both the panel and the agent configuration. Configure `RequiresMountsFor=/srv/easywi/instances` on the agent service and verify it together with the `fstab` entry after reboot. [Easy-Wi installation](Installation.en.md) · [Register and check the pool](Shared-Storage.en.md#register-and-check-the-pool)
-2. Open **Admin → Webinterface settings → Gameserver → Check Btrfs and reflinks**. Select the new node and the exact pool path. Confirm that reflinks and the atomic directory exchange pass. You can then install a supported template with Shared Storage. [Set up Shared Storage](Shared-Storage.en.md)
-3. Use the retrofit guide for an active node with game data, including its backup and migration steps. [Retrofit an existing node](Shared-Storage-Nachruesten.en.md)
+Ergänze in `/etc/fstab` genau einen Eintrag für diesen Mountpoint. Setze die tatsächlich ausgegebene UUID ein.
+Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
+Attach files by dragging & dropping, selecting or pasting them.
